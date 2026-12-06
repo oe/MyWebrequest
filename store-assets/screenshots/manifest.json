@@ -7,7 +7,7 @@
   "targets": {
     "chrome": {
       "sourceArtifact": "request-orbit-1.0.1-chrome.zip",
-      "sourceContentSha256": "d126e4bd63a4eba4c583a011992bc5164d96217e41fd3946821fa581371a9239",
+      "sourceContentSha256": "a024af9259970b8796f0c1eacb02970baa6ac99e072ad96856285bf5fd09fca8",
       "browserName": "Chromium",
       "browserVersion": "151.0.7922.34",
       "capturedAt": "2026-09-11T14:12:18.336Z",
@@ -65,7 +65,7 @@
     },
     "edge": {
       "sourceArtifact": "request-orbit-1.0.1-edge.zip",
-      "sourceContentSha256": "04826b32fed1f28e96bc6281d9717b543e4451ff476eb767dcacae8d5e63b91e",
+      "sourceContentSha256": "b9397c1c739111072c9d95b1cddb04d5307c81211aca35ddbc7e667e22984b6d",
       "browserName": "Microsoft Edge",
       "browserVersion": "152.0.4191.66",
       "capturedAt": "2026-09-11T14:12:27.958Z",
@@ -123,7 +123,7 @@
     },
     "firefox": {
       "sourceArtifact": "request-orbit-1.0.1-firefox.zip",
-      "sourceContentSha256": "2c608c7376c28cec3f98be3020424278013c9586a86e5bda21b319ef666acfd5",
+      "sourceContentSha256": "b393a155742b37c078f0e1e2e24def3b2cdd32796a6bd7498c265b81a3dc9123",
       "browserName": "Firefox",
       "browserVersion": "155.0.1",
       "capturedAt": "2026-09-11T14:12:58.476Z",
