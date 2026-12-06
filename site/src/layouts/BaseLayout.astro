@@ -7,29 +7,45 @@ import { homeCopy, localeNames, locales, type Locale } from '../content';
 import { localeLanguageTag, localizedPath, withBase } from '../lib/routes';
 import '../styles/global.css';
 
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 interface Props {
   locale: Locale;
   title?: string;
   description?: string;
   path?: string;
+  faqItems?: FaqItem[];
 }
 
-const { locale, title, description, path = '' } = Astro.props;
+const { locale, title, description, path = '', faqItems = [] } = Astro.props;
 const languageTag = localeLanguageTag(locale);
 const copy = homeCopy[locale];
 const pageTitle = title ? `${title} · RequestOrbit` : `RequestOrbit — ${copy.metaTitle}`;
 const pageDescription = description ?? copy.description;
 const canonical = new URL(localizedPath(locale, path), Astro.site);
+const homeUrl = new URL(localizedPath(locale), Astro.site);
 const socialImage = new URL(withBase('social-preview.png'), Astro.site);
+const chromeStoreUrl = `https://chromewebstore.google.com/detail/${browserSupport.chromeStoreExtensionId}`;
+const firefoxStoreUrl = 'https://addons.mozilla.org/firefox/addon/requestorbit/';
+const publisher = {
+  '@type': 'Organization',
+  name: 'forthink',
+  url: 'https://forth.ink/',
+};
 const websiteSchema = {
   '@type': 'WebSite',
   name: 'RequestOrbit',
   alternateName: ['My Webrequest', 'MyWebrequest', 'request.forth.ink'],
   url: new URL('/', Astro.site),
+  publisher,
 };
 const softwareSchema = {
   '@type': 'SoftwareApplication',
   name: 'RequestOrbit',
+  alternateName: ['My Webrequest', 'MyWebrequest'],
   url: canonical,
   applicationCategory: 'BrowserApplication',
   operatingSystem: 'Chrome, Microsoft Edge, Firefox',
@@ -38,33 +54,54 @@ const softwareSchema = {
   featureList: copy.capabilities.map((capability) => capability.title),
   inLanguage: languageTag,
   isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  downloadUrl: [chromeStoreUrl, firefoxStoreUrl],
   codeRepository: 'https://github.com/oe/MyWebrequest',
   license: 'https://github.com/oe/MyWebrequest/blob/main/LICENSE',
+  sameAs: ['https://github.com/oe/MyWebrequest', chromeStoreUrl, firefoxStoreUrl],
+  publisher,
 };
-const schema = title
-  ? {
-      '@context': 'https://schema.org',
-      '@graph': [
-        softwareSchema,
-        {
-          '@type': 'TechArticle',
-          headline: title,
-          description: pageDescription,
-          inLanguage: languageTag,
-          mainEntityOfPage: canonical,
-          isPartOf: {
-            '@type': 'WebSite',
-            name: 'RequestOrbit',
-            url: new URL('/', Astro.site),
-          },
-          author: {
-            '@type': 'Organization',
-            name: 'RequestOrbit',
-            url: 'https://github.com/oe/MyWebrequest',
-          },
+const guideGraph = title
+  ? [
+      softwareSchema,
+      {
+        '@type': 'TechArticle',
+        headline: title,
+        description: pageDescription,
+        inLanguage: languageTag,
+        mainEntityOfPage: canonical,
+        isPartOf: {
+          '@type': 'WebSite',
+          name: 'RequestOrbit',
+          url: new URL('/', Astro.site),
         },
-      ],
-    }
+        author: publisher,
+        publisher,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'RequestOrbit', item: homeUrl },
+          { '@type': 'ListItem', position: 2, name: title, item: canonical },
+        ],
+      },
+      ...(faqItems.length
+        ? [
+            {
+              '@type': 'FAQPage',
+              inLanguage: languageTag,
+              mainEntity: faqItems.map((item) => ({
+                '@type': 'Question',
+                name: item.question,
+                acceptedAnswer: { '@type': 'Answer', text: item.answer },
+              })),
+            },
+          ]
+        : []),
+    ]
+  : null;
+const schema = guideGraph
+  ? { '@context': 'https://schema.org', '@graph': guideGraph }
   : locale === 'en'
     ? { '@context': 'https://schema.org', '@graph': [websiteSchema, softwareSchema] }
     : { '@context': 'https://schema.org', ...softwareSchema };
@@ -194,6 +231,7 @@ const schema = title
           >
         </p>
         <div class="footer-links">
+          <a href="https://wireflip.forth.ink/" target="_blank" rel="noopener">Wireflip</a>
           <a href="https://forth.ink/donate/" target="_blank" rel="noopener noreferrer"
             >{copy.supportAuthor}</a
           >

@@ -1,0 +1,32 @@
+# RequestOrbit (formerly My Webrequest / MyWebrequest)
+
+> RequestOrbit is a free, open-source Manifest V3 browser extension for Chrome (121+), Microsoft Edge (121+), and Firefox (142+) to create and test local request rules: redirect URLs, block requests, upgrade HTTP to HTTPS, and modify supported request headers—100% locally with no account or analytics.
+
+## Key facts
+- Website: https://request.forth.ink/
+- Previous name: My Webrequest (`MyWebrequest`)
+- Chrome Web Store: https://chromewebstore.google.com/detail/ojodgdaaholkmelbddlhnfdgamohijhk
+- Firefox Add-ons: https://addons.mozilla.org/firefox/addon/requestorbit/
+- Source code: https://github.com/oe/MyWebrequest
+- Languages: English (`/`), Simplified Chinese (`/zh-hans/`), Korean (`/ko/`), Japanese (`/ja/`), French (`/fr/`), Spanish (`/es/`)
+- Privacy: 100% local. Rules stay in browser storage, no analytics code, no remote service, and site permissions are requested only when a rule requires them.
+- Product family: Part of [forthink](https://forth.ink/). For in-browser API debugging, CORS header repair, response mocking, latency/failure simulation, and npm SDK integration, see [Wireflip](https://wireflip.forth.ink/).
+
+## Capabilities
+- **Redirect**: Redirect matching HTTP/HTTPS URLs using URL filters, wildcards, or regular expressions with capture substitution.
+- **Block**: Block matching requests without requesting host permissions.
+- **Upgrade scheme**: Automatically upgrade matching HTTP requests to HTTPS.
+- **Modify headers**: Remove or set supported request headers within a defined scope.
+- **Test before enabling**: Simulate a URL against rules locally without sending a network request.
+- **Backup & migration**: Export verified JSON, preview changes before importing, and migrate legacy Chrome rules safely.
+
+## Documentation (English)
+- [Homepage](https://request.forth.ink/): Overview, workflow, and core capabilities.
+- [Quick start](https://request.forth.ink/guides/quick-start/): Install RequestOrbit and build your first rule.
+- [Matching rules](https://request.forth.ink/guides/matching/): URL filters, wildcards, regular expressions, resource types, and initiator domains.
+- [Rule actions](https://request.forth.ink/guides/actions/): Block, redirect, upgrade scheme, and header modification actions.
+- [Advanced examples](https://request.forth.ink/guides/advanced-examples/): Real-world redirect and request-rule recipes.
+- [Permissions & privacy](https://request.forth.ink/guides/permissions/): On-demand host permissions and local-only storage model.
+- [Migration guide](https://request.forth.ink/guides/migration/): Bring legacy Chrome My Webrequest rules across safely.
+- [Breaking changes](https://request.forth.ink/guides/breaking-changes/): Manifest V3 differences and rule compatibility notes.
+- [Troubleshooting](https://request.forth.ink/guides/troubleshooting/): Diagnose inactive rules, permission prompts, and regex/matching edge cases.

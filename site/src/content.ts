@@ -115,14 +115,14 @@ type HomeCopy = {
 
 export const homeCopy: Record<Locale, HomeCopy> = {
   en: {
-    metaTitle: 'Local request rules for Chrome, Edge, and Firefox',
+    metaTitle: 'URL Redirect, Block & Header Rules for Chrome, Edge & Firefox',
     navGuides: 'Guides',
     navPrivacy: 'Privacy',
     openGithub: 'GitHub',
-    eyebrow: 'Request rules that stay on your device',
-    title: 'Make links go where you want',
+    eyebrow: 'Manifest V3 · Local-only request rules',
+    title: 'Redirect URLs, block requests, and edit headers locally',
     description:
-      'Create your own redirects: open one web address and go straight to the page you choose. Your rules stay in your browser. No account needed.',
+      'RequestOrbit (formerly My Webrequest) is a free, open-source Manifest V3 extension for Chrome, Edge, and Firefox to redirect URLs, block requests, upgrade HTTP to HTTPS, and modify request headers locally with no account.',
     quickStart: 'Get started',
     github: 'View on GitHub',
     compatibility: 'Chrome · Edge · Firefox',
@@ -166,14 +166,14 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     supportAuthor: 'Support the author',
   },
   'zh-CN': {
-    metaTitle: 'Chrome、Edge 与 Firefox 请求规则管理器',
+    metaTitle: 'Chrome、Edge 与 Firefox 网址重定向、拦截与请求头规则扩展',
     navGuides: '指南',
     navPrivacy: '隐私',
     openGithub: 'GitHub',
-    eyebrow: '规则只保存在浏览器中',
-    title: '让网址跳转到你想去的地方',
+    eyebrow: 'Manifest V3 · 规则只保存在浏览器中',
+    title: '本地管理网址重定向、请求拦截与请求头规则',
     description:
-      '为常用网址设置自己的跳转规则：打开原网址，自动前往你指定的页面。规则只保存在浏览器中，无需账号。',
+      'RequestOrbit（原 My Webrequest）是一款免费开源的 Manifest V3 浏览器扩展，支持 Chrome、Edge 与 Firefox，在本地完成网址重定向、请求拦截、HTTPS 升级与请求头修改，无需账号。',
     quickStart: '快速上手',
     github: '在 GitHub 查看源码',
     compatibility: 'Chrome · Edge · Firefox',

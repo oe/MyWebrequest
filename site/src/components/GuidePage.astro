@@ -35,9 +35,24 @@ const detailSections =
       ? guide.sections.slice(1)
       : guide.sections;
 const progressive = slug === 'advanced-examples' || slug === 'breaking-changes';
+const faqItems =
+  slug === 'troubleshooting'
+    ? detailSections
+        .map((section) => ({
+          question: section.title,
+          answer: [...section.paragraphs, ...(section.points ?? [])].join(' '),
+        }))
+        .filter((item) => item.question && item.answer)
+    : [];
 ---
 
-<BaseLayout locale={locale} title={guide.title} description={guide.description} path={`guides/${slug}`}>
+<BaseLayout
+  locale={locale}
+  title={guide.title}
+  description={guide.description}
+  path={`guides/${slug}`}
+  faqItems={faqItems}
+>
   <div class="guide-layout shell">
     <aside class="guide-sidebar">
       <a class="back-link" href={localizedPath(locale)}><ArrowLeft size={15} />RequestOrbit</a>
